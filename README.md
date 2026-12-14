@@ -28,7 +28,7 @@ Use the assigned Codd SSH/SFTP credentials and course MySQL username/database; n
    ```
 5. Open the actual course website URL, for example `https://codd.cs.gsu.edu/~YOUR_CODD_USERNAME/Project3/`. Register a test player, complete a real puzzle, reload, and verify the run and leaderboard in MySQL. Make a second test account for social verification.
 
-If PHP responds with non-JSON, confirm that the deployed PHP is executed by Codd, not served as static text. If MySQL cannot connect, check assigned host/database/user, permission to read the private config and PDO driver. The UI reports errors and permits **visit-only practice**, which never claims to save scores.
+If PHP responded with non-JSON, confirm that the deployed PHP is executed by Codd, not served as static text. If MySQL cannot connect, check assigned host/database/user, permission to read the private config and PDO driver. The UI reports errors and permits **visit-only practice**, which never claims to save scores.
 
 ## 2. Local verification and Codd test
 
