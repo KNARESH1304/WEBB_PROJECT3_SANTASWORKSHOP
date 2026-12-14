@@ -1,4 +1,4 @@
--- Review and execute on your assigned Codd database via the MySQL CLI.
+-- Review and executed on your assigned Codd database via the MySQL CLI.
 -- No CREATE DATABASE, no guessed database name, no destructive DROP.
 CREATE TABLE IF NOT EXISTS sw_users (
  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
