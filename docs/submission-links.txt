@@ -1,0 +1,10 @@
+Student: [Your actual full name]
+Team: [Approved team name]
+Version: Santa's Workshop (Version 01)
+Academic track: Graduate (CSC 6370; change to mixed if applicable)
+
+Codd application URL: [Paste verified public URL]
+GitHub repository URL: [Paste verified repository URL]
+Video URL: [Paste verified unlisted YouTube or viewer-accessible Drive link]
+
+Do not upload this template unchanged. Each student must submit their own completed .txt.

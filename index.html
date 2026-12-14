@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-palette="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa's Workshop | Winter Puzzle</title>
+<link rel="stylesheet" href="css.css">
+<script src="js/rules.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#play">Skip to puzzle</a>
+<header class="site-header">
+ <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span><div><strong>Santa's Workshop</strong><small>Winter puzzle • CSC 6370</small></div></div>
+ <nav aria-label="Main navigation"><a href="#play">Play</a><a href="#progress">Progress</a><a href="#friends">Friends</a><a href="#scores">Scores</a></nav>
+ <button id="music" class="quiet" aria-pressed="false">♫ Start music</button>
+</header>
+<main>
+<section class="hero">
+ <div><p class="eyebrow">THE NORTH POLE / WORKSHOP</p><h1>Make a little<br><em>winter magic.</em></h1><p>Slide the picture tiles into place. Every completed delivery helps the workshop learn your skill.</p></div>
+ <div class="hero-art" aria-hidden="true"><img src="assets/images/santa.webp" alt=""></div>
+</section>
+<section class="account panel" aria-label="Account">
+ <div><h2 id="accountName">Your workshop account</h2><p id="connection" class="muted" role="status">Connecting to Codd…</p></div>
+ <form id="authForm" class="auth-form">
+  <label>Username<input name="username" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9_]+" required></label>
+  <label>Password<input name="password" type="password" minlength="8" maxlength="72" autocomplete="current-password" required></label>
+  <button type="submit" value="login">Sign in</button><button type="submit" value="register" class="quiet">Create account</button>
+ </form>
+ <div class="account-actions"><button id="refresh" class="quiet">Reconnect / refresh</button><button id="logout" class="quiet" hidden>Sign out</button></div>
+</section>
+<div id="notice" class="notice" role="status" aria-live="polite">Select a board and begin a delivery.</div>
+<div class="layout" id="play">
+ <section class="panel play-panel" aria-labelledby="playTitle">
+  <div class="section-head"><div><p class="eyebrow">THE PUZZLE</p><h2 id="playTitle">Picture puzzle</h2></div><span id="runTag" class="tag">Ready</span></div>
+  <div class="stats-strip"><div><small>Time</small><strong id="timer">00:00</strong></div><div><small>Moves</small><strong id="moves">0</strong></div><div><small>Difficulty</small><strong id="difficulty">Normal</strong></div></div>
+  <div class="board-wrapper"><div id="board" class="board" role="group" aria-label="Sliding picture puzzle"></div><div id="previewOverlay" class="preview-overlay" hidden><img id="previewImage" alt="Solved puzzle preview"><span>Preview • 3 seconds</span></div></div>
+  <p id="boardStatus" class="board-help" role="status" aria-live="polite">Choose a new delivery to shuffle. Highlighted tiles can slide along the blank row or column.</p>
+  <div class="actions"><button id="start">New delivery</button><button id="reset" class="quiet">Reset board</button><button id="abandon" class="quiet">Abandon</button><button id="practice" class="quiet">Visit-only practice</button></div>
+  <div class="assist"><button id="hint" class="quiet">✦ Hint <span id="hintCount">–</span></button><button id="preview" class="quiet">◉ Preview <span id="previewCount">–</span></button><small>Hint: 2 magic • Preview: 3 magic • 3 seconds each</small></div>
+ </section>
+ <aside class="sidebar">
+  <section class="panel"><p class="eyebrow">SETTINGS</p><h2>Plan a delivery</h2>
+   <label for="size">Board size</label><select id="size"><option value="4">4 × 4 • classic</option><option value="3">3 × 3</option><option value="6">6 × 6</option><option value="8">8 × 8</option><option value="10">10 × 10</option></select>
+   <fieldset><legend>Picture mode</legend><div class="theme-picker">
+    <label><input type="radio" name="mode" value="auto" checked><span>Auto</span></label>
+    <label><input type="radio" name="mode" value="santa"><img src="assets/images/santa.webp" alt=""><span>Santa</span></label>
+    <label><input type="radio" name="mode" value="reindeer"><img src="assets/images/reindeer.webp" alt=""><span>Reindeer</span></label>
+    <label><input type="radio" name="mode" value="elf"><img src="assets/images/elf.webp" alt=""><span>Elf</span></label>
+   </div></fieldset>
+   <label for="palette">Page appearance</label><select id="palette"><option value="night">Midnight</option><option value="day">Snow day</option></select>
+   <button id="savePrefs" class="quiet wide">Save appearance</button>
+   <p class="muted">Manual picture preference overrides automatic selection for new solo runs; story routes use their own picture.</p>
+  </section>
+  <section class="panel prediction"><p class="eyebrow">ADAPTIVE WORKSHOP</p><h2>Next challenge</h2><strong class="big" id="nextDifficulty">Normal</strong><p id="predictionText">Cold start: estimate 1.00; no completed runs yet.</p><div class="meter"><span id="meterFill"></span></div><p class="muted">Last 3 completed deliveries only. Abandoned runs never update skill.</p></section>
+  <section class="panel"><h2>Magic pouch</h2><div class="two-metrics"><div><small>Magic</small><strong id="magic">–</strong></div><div><small>XP</small><strong id="xp">–</strong></div></div><p class="muted">Earn 4 magic and 100 XP per completed saved delivery.</p></section>
+ </aside>
+</div>
+<section id="progress" class="panel section"><div class="section-head"><div><p class="eyebrow">PLAYER ANALYTICS</p><h2>Workshop progress</h2></div><span id="profileTag" class="tag">Not signed in</span></div>
+ <div class="metric-grid"><div><small>Completed runs</small><strong id="completed">0</strong></div><div><small>Avg moves</small><strong id="avgMoves">–</strong></div><div><small>Avg time (sec)</small><strong id="avgTime">–</strong></div><div><small>Prediction MAE</small><strong id="modelError">–</strong><small id="baseline">Baseline: –</small></div></div>
+ <p class="muted">Aggregate averages mix sizes; the history below identifies scope. Prediction error uses pre-run estimates against later completed-run observations; fixed baseline = 1.00.</p>
+ <div class="table-wrap" tabindex="0" role="region" aria-label="Recent runs, scroll horizontally if necessary"><table><thead><tr><th>Run</th><th>Status</th><th>Board</th><th>Difficulty</th><th>Moves</th><th>Seconds</th><th>Assisted</th><th>Skill</th></tr></thead><tbody id="history"></tbody></table></div>
+</section>
+<div class="two-panel section">
+<section class="panel" id="story"><p class="eyebrow">CHRISTMAS STORY</p><h2>Choose a winter route</h2><p id="storyText">Sign in to resume your workshop story.</p><div id="storyChoices" class="actions"></div><button id="storyPlay" disabled>Play story delivery</button></section>
+<section class="panel"><p class="eyebrow">ACHIEVEMENTS</p><h2>Gift collection</h2><p class="muted">Earn unique gifts from saved deliveries, then choose which to share with accepted friends.</p><ul id="gifts" class="item-list"></ul></section>
+</div>
+<section class="panel section" id="friends"><p class="eyebrow">TOGETHER AT THE NORTH POLE</p><h2>Friends & shared deliveries</h2>
+ <form id="friendForm" class="inline-form"><label>Friend's username<input name="friend" required minlength="3" maxlength="32"></label><button>Send friend request</button><button type="button" id="socialRefresh" class="quiet">Refresh</button></form>
+ <div class="two-panel"><div><h3>Friends</h3><ul id="friendList" class="item-list"></ul></div><div><h3>Shared gifts</h3><ul id="friendGifts" class="item-list"></ul></div></div>
+ <h3>Collaborative challenges</h3><p class="muted">Invite an accepted friend. Both players slide the same server-owned board; a stale move is rejected and the latest board is loaded.</p><ul id="challenges" class="item-list"></ul>
+ <div id="collabPanel" hidden><div class="section-head"><h3 id="collabTitle">Shared puzzle</h3><button id="closeCollab" class="quiet">Close board</button></div><div id="collabBoard" class="board collab-board" role="group" aria-label="Collaborative puzzle"></div><p id="collabStatus" role="status"></p></div>
+</section>
+<section class="panel section" id="scores"><div class="section-head"><div><p class="eyebrow">WORKSHOP RECORDS</p><h2>Leaderboard</h2></div><button id="scoreRefresh" class="quiet">Refresh</button></div>
+ <div class="filters"><label>Board<select id="scoreSize"><option>3</option><option selected>4</option><option>6</option><option>8</option><option>10</option></select></label><label>Difficulty<select id="scoreDifficulty"><option value="1">Easy</option><option value="2" selected>Normal</option><option value="3">Hard</option></select></label><label>Assistance<select id="scoreAssisted"><option value="0">Unassisted</option><option value="1">Assisted</option></select></label></div>
+ <p id="scoreStatus" class="muted" role="status">Loading saved scores…</p><div class="table-wrap" tabindex="0" role="region" aria-label="Leaderboard results"><table><thead><tr><th>Rank</th><th>Player</th><th>Time (sec)</th><th>Moves</th><th>Run</th></tr></thead><tbody id="scoresBody"></tbody></table></div>
+</section>
+</main><footer>Santa's Workshop • Project 3 · Winter 2026 • Graduate track</footer>
+<audio id="background" src="assets/music/christmas_soft.mp3" loop preload="none"></audio><audio id="click" src="assets/sounds/click.mp3" preload="none"></audio><audio id="shuffle" src="assets/sounds/shuffle.mp3" preload="none"></audio><audio id="win" src="assets/sounds/win.mp3" preload="none"></audio>
+</body></html>

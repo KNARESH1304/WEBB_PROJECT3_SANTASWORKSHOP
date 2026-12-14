@@ -1,0 +1,16 @@
+PASS known row slide; three adjacent swaps count as one action
+PASS invalid move preserves board, blank and counter
+PASS known solved board and single reverse move
+PASS 3×3 all difficulty tiers: 90 scrambles, valid invariant and replayable solution
+PASS 4×4 all difficulty tiers: 90 scrambles, valid invariant and replayable solution
+PASS 6×6 all difficulty tiers: 90 scrambles, valid invariant and replayable solution
+PASS 8×8 all difficulty tiers: 90 scrambles, valid invariant and replayable solution
+PASS 10×10 all difficulty tiers: 90 scrambles, valid invariant and replayable solution
+PASS prediction cold start and exact thresholds
+PASS three completed samples, abandoned fourth has no effect
+PASS difficulty allowances and legal greedy hint
+PASS regression: starter changed difficulty at move 5, fixed rule does not
+12 groups passed.
+
+Node version: v24.24.0
+PASS static HTML check: IDs unique, local asset links and JS ID references resolved.

@@ -1,0 +1,4 @@
+Browser test attempted in workspace: NOT RUN / BLOCKED.
+Command: node tests/browser.test.js
+Chromium launcher failed before opening a page (exit code 127; /usr/lib/chromium/chromium missing).
+No browser render, responsive, keyboard, or audio verification is claimed. Run on a machine with working Chrome/Chromium and Playwright as described in README.
