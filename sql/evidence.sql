@@ -1,4 +1,4 @@
--- Run manually in your assigned Codd MySQL CLI after real gameplay.
+-- Run manually in your assigned  Codd MySQL CLI after real gameplay.
 -- Inspect your own username (replace YOUR_TEST_USERNAME only).
 SELECT DATABASE();
 SHOW TABLES LIKE 'sw_%';
