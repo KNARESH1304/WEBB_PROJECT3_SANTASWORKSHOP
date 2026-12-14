@@ -18,6 +18,7 @@ This document records the actual assisted revision; fill in your own team work, 
 | UI + accessibility | 390/1440, all sizes, reduced motion | | | | |
 | Graduate features | Six persisted feature demonstrations | | | | |
 | Integration/release | Codd actual deployment, outage/recovery | | | | |
+| 2026-12-14 / UI polish | Favicon and page metadata; shared board stops polling in hidden tabs; practice leaderboard orders P10 after P9; guest palette persists across reloads | Sattwik Bhattacharjee | Commits: "Add favicon, meta description…", "Pause collaborative board polling…", "Fix practice leaderboard tie-break…", "Remember page palette…" (AI-assisted with Claude, reviewed by me) | `node tests/rules.test.js` 12 groups pass; `php -l` clean on api/ and tests/; `php tests/rules.test.php` passes | |
 
 ## Attribution & reflection
 - Record individual contributions and corresponding real Git commits, reviews and question selections. Do not invent history or claim the assistant-authored update as unassisted team work. Disclose assistant support and supplied asset origin per course policy.
