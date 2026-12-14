@@ -37,7 +37,7 @@ def slide(b,n,i):
         b[z]=b[z+step];z+=step;b[z]=0
     return tuple(b)
 def solve(b,n):
-    # Tests only use 3×3. BFS returns shortest chain-action path, capped.
+    # Tests only uses 3×3. BFS returns shortest chain-action path, capped.
     start=tuple(b);goal=tuple(range(1,n*n))+(0,)
     queue=collections.deque([(start,[])])
     visited={start}
