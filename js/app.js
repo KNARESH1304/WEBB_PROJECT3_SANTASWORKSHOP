@@ -97,7 +97,7 @@ function renderStory(){
 }
 function applyProfile(p,resume=false){
  profile=p;text('accountName',p?'Welcome, '+p.user.username:'Your workshop account');$('authForm').hidden=!!p;$('logout').hidden=!p;
- if(p){text('connection','Connected • Codd MySQL account');if(resume){practice=false;document.querySelector('input[name=mode][value='+p.user.theme+']').checked=true;$('palette').value=p.user.palette;document.documentElement.dataset.palette=p.user.palette;setRun(p.run);}}
+ if(p){text('connection','Connected • Codd MySQL account');if(resume){practice=false;document.querySelector('input[name=mode][value='+p.user.theme+']').checked=true;setPalette(p.user.palette);setRun(p.run);}}
  else {text('connection','Not signed in. Practice is visit-only.');}
  renderPrediction();renderHistory();renderGifts();renderStory();controls();
 }
@@ -110,7 +110,11 @@ $('refresh').onclick=()=>locked(reconnect);
 $('logout').onclick=()=>locked(async()=>{await api('logout',{});closeCollab();practice=false;setRun(null);applyProfile(null);emptyList('friendList','Sign in to manage friends.');emptyList('friendGifts','Sign in to compare gifts.');emptyList('challenges','Sign in to open challenges.');notice('Signed out.');});
 $('size').onchange=()=>{if(!run||run.status!=='active')render();else notice('Board size applies to the next delivery.');};
 document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=()=>{if(!run||run.status!=='active')render();else notice('Picture selection applies to the next delivery.');});
-$('palette').onchange=()=>{document.documentElement.dataset.palette=$('palette').value;};
+// Remember the page palette in this browser so guests keep it across reloads; signed-in users still save it to MySQL.
+function storedPalette(){try{const v=localStorage.getItem('sw-palette');return v==='day'||v==='night'?v:null;}catch(e){return null;}}
+function setPalette(v){document.documentElement.dataset.palette=v;$('palette').value=v;try{localStorage.setItem('sw-palette',v);}catch(e){}}
+$('palette').onchange=()=>setPalette($('palette').value);
+if(storedPalette())setPalette(storedPalette());
 $('savePrefs').onclick=()=>locked(async()=>{const d=await api('preferences',{theme:selectedMode(),palette:$('palette').value});applyProfile(d.profile);notice('Appearance saved to your account.');});
 async function startSaved(kind='solo'){
  if(run?.status==='active'&&!confirm('Start a new delivery? The active run will be abandoned.'))return;
