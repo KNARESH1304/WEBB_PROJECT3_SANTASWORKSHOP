@@ -131,7 +131,7 @@ a.req("story_choice",{"choice":"sled"})
 p=a.req("profile")["profile"];assert p["user"]["story_branch"]=="forest/sled"
 r=start(a,"story");assert r["board_size"]==4 and r["theme"]=="reindeer"
 print("PASS story unlock, both choices, reloaded branch and puzzle progression")
-# Retrieve actual score from persistent leaderboard. Use earlier runs, not claimed scores.
+# Retrieve actual score from persistent leaderboard. Uses earlier runs, not claimed scores.
 scores=a.req("leaderboard",query={"size":3,"difficulty":2,"assisted":0})["scores"]
 print("Leaderboard rows returned:",len(scores))
 print("Integration smoke passed. Verify CLI records and rank ordering manually. Test data remains in your assigned database.")
