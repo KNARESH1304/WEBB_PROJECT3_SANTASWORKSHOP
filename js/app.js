@@ -174,9 +174,12 @@ async function loadSocial(){
 $('friendForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.currentTarget);socialAction('friend_request',{username:f.get('friend')});};
 $('socialRefresh').onclick=loadSocial;
 function renderCollab(){if(!collab)return;fillBoard($('collabBoard'),collab.board,collab.board_size,collab.theme,collab.status==='active',collabMove);text('collabTitle','Shared puzzle #'+collab.id);text('collabStatus',collab.status+' • '+collab.moves+' moves • revision '+collab.revision);}
-function openCollab(c){closeCollab();collab=c;$('collabPanel').hidden=false;renderCollab();collabPoll=setInterval(refreshCollab,1800);}
+function startCollabPoll(){clearInterval(collabPoll);collabPoll=setInterval(refreshCollab,1800);}
+function openCollab(c){closeCollab();collab=c;$('collabPanel').hidden=false;renderCollab();if(!document.hidden)startCollabPoll();}
 function closeCollab(){clearInterval(collabPoll);collab=null;$('collabPanel').hidden=true;}
 $('closeCollab').onclick=closeCollab;
+// Pause shared-board polling while the tab is hidden; fetch the latest board as soon as it is visible again.
+document.addEventListener('visibilitychange',()=>{if(!collab)return;if(document.hidden)clearInterval(collabPoll);else{refreshCollab();startCollabPoll();}});
 async function refreshCollab(){if(!collab||collabBusy)return;const id=collab.id;try{const d=await api('collab',null,{id});if(collab?.id===id&&d.collab.revision>=collab.revision){collab=d.collab;renderCollab();}}catch(e){text('collabStatus',e.message);}}
 async function collabMove(index){if(!collab||collabBusy||collab.status!=='active')return;collabBusy=true;try{const d=await api('collab_move',{id:collab.id,revision:collab.revision,index});collab=d.collab;renderCollab();if(collab.status==='completed')sound('win');}catch(e){text('collabStatus',e.message);notice(e.message);}finally{collabBusy=false;await refreshCollab();}}
 setInterval(clock,250);
