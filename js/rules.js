@@ -1,4 +1,4 @@
-/* Pure board operations; mirrored in PHP, which owns saved play. */
+/* Pure board    operations; mirrored in PHP, which owns saved play. */
 (function(root){
  'use strict';
  const solved=n=>Array.from({length:n*n},(_,i)=>(i+1)%(n*n));
